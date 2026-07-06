@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS // Human‑AI Evolution Protocol</title>
+<meta name="description" content="NEXUS — the interface between human cognition and synthetic intelligence. Explore the evolution protocol.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- AOS (scroll reveal) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <svg class="loader-ring" viewBox="0 0 200 200">
+      <circle class="ring-track" cx="100" cy="100" r="86"></circle>
+      <circle class="ring-progress" cx="100" cy="100" r="86"></circle>
+      <circle class="ring-track" cx="100" cy="100" r="70"></circle>
+      <circle class="ring-progress ring-progress--rev" cx="100" cy="100" r="70"></circle>
+    </svg>
+    <div class="loader-core"></div>
+    <div class="loader-text">
+      <span class="loader-label">INITIALIZING NEURAL LINK</span>
+      <span class="loader-percent">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor" id="cursor">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring">
+    <span class="bracket bracket-tl"></span>
+    <span class="bracket bracket-tr"></span>
+    <span class="bracket bracket-bl"></span>
+    <span class="bracket bracket-br"></span>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ AMBIENT BACKGROUND ============ -->
+<div class="bg-layer" aria-hidden="true">
+  <canvas id="particleCanvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-blob bg-blob--cyan"></div>
+  <div class="bg-blob bg-blob--violet"></div>
+  <div class="bg-scanline"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+  <svg class="circuit-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <path class="circuit-path" d="M0,120 L220,120 L260,160 L500,160 L540,120 L900,120 L940,80 L1440,80"/>
+    <path class="circuit-path circuit-path--2" d="M0,480 L180,480 L220,520 L460,520 L500,480 L780,480 L820,440 L1120,440 L1160,480 L1440,480"/>
+    <path class="circuit-path circuit-path--3" d="M0,760 L320,760 L360,720 L620,720 L660,760 L1000,760 L1040,800 L1440,800"/>
+  </svg>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">N</span>
+      <span class="logo-text">NEXUS<span class="logo-dot">.</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-nav>Home</a>
+      <a href="#features" class="nav-link" data-nav>Technology</a>
+      <a href="#timeline" class="nav-link" data-nav>Evolution</a>
+      <a href="#progress" class="nav-link" data-nav>Systems</a>
+      <a href="#gallery" class="nav-link" data-nav>Gallery</a>
+      <a href="#testimonials" class="nav-link" data-nav>Voices</a>
+      <a href="#contact" class="nav-link" data-nav>Access</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button class="audio-toggle" id="audioToggle" aria-pressed="false" aria-label="Toggle ambient audio">
+        <svg class="audio-icon audio-icon--on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16 8a5 5 0 010 8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M18.5 5.5a9 9 0 010 13" stroke="currentColor" fill="none" stroke-width="1.6" opacity=".6"/></svg>
+        <svg class="audio-icon audio-icon--off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-ghost btn-sm">Request Access</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-nav>01 — Home</a>
+    <a href="#features" data-nav>02 — Technology</a>
+    <a href="#timeline" data-nav>03 — Evolution</a>
+    <a href="#progress" data-nav>04 — Systems</a>
+    <a href="#gallery" data-nav>05 — Gallery</a>
+    <a href="#testimonials" data-nav>06 — Voices</a>
+    <a href="#contact" data-nav>07 — Access</a>
+  </div>
+</header>
+
+<audio id="ambientAudio" loop preload="none">
+  <source src="assets/ambient.mp3" type="audio/mpeg">
+</audio>
+
+<main id="home">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+
+      <div class="hero-copy">
+        <div class="eyebrow" data-aos="fade-up">
+          <span class="eyebrow-dot"></span>
+          PROTOCOL 09 · NEURAL INTEGRATION ONLINE
+        </div>
+
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="80">
+          The next version
+          <span class="hero-title-line">
+            <span class="type-target" id="typeTarget"></span><span class="type-cursor">|</span>
+          </span>
+          of being human.
+        </h1>
+
+        <p class="hero-desc" data-aos="fade-up" data-aos-delay="160">
+          NEXUS fuses biological cognition with synthetic intelligence — a calibrated neural bridge
+          that augments memory, perception and reflex without surrendering what makes you, you.
+        </p>
+
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="240">
+          <button class="btn btn-primary ripple" data-scroll="#features">
+            Explore Technology
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button class="btn btn-outline ripple" id="watchDemoBtn">
+            <svg class="play-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+            Watch Demo
+          </button>
+        </div>
+
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="320">
+          <div class="stat">
+            <span class="stat-num" data-count="240" data-suffix="M+">0</span>
+            <span class="stat-label">Neural Nodes Mapped</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="99" data-suffix=".8%">0</span>
+            <span class="stat-label">Signal Fidelity</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="12" data-suffix="ms">0</span>
+            <span class="stat-label">Reflex Latency</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-num" data-count="54" data-suffix="K">0</span>
+            <span class="stat-label">Active Integrations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+        <div class="hud-core">
+          <svg class="orbit-rings" viewBox="0 0 600 600">
+            <circle class="orbit orbit-1" cx="300" cy="300" r="270"/>
+            <circle class="orbit orbit-2" cx="300" cy="300" r="230"/>
+            <circle class="orbit orbit-3" cx="300" cy="300" r="190"/>
+            <g class="orbit-ticks orbit-ticks-1"></g>
+            <g class="orbit-ticks orbit-ticks-2"></g>
+          </svg>
+
+          <!-- Cyborg illustration (constructed, not stock) -->
+          <svg class="cyborg-figure" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a2230"/>
+                <stop offset="100%" stop-color="#0c0f16"/>
+              </linearGradient>
+              <linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00F5FF"/>
+                <stop offset="100%" stop-color="#5B5BFF"/>
+              </linearGradient>
+              <filter id="glowBlur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- torso -->
+            <path d="M120 250 Q110 340 130 430 Q180 460 230 430 Q250 340 240 250 Q180 220 120 250Z" fill="url(#skinGrad)" stroke="#232c3b" stroke-width="2"/>
+            <!-- chest core -->
+            <circle cx="180" cy="290" r="26" fill="#0c0f16" stroke="url(#neonGrad)" stroke-width="2" filter="url(#glowBlur)"/>
+            <circle cx="180" cy="290" r="10" class="pulse-core" fill="#00F5FF"/>
+            <path class="chest-line" d="M150 300 L165 310 L180 296 L195 312 L210 300" stroke="#00F5FF" stroke-width="1.6" fill="none" filter="url(#glowBlur)"/>
+
+            <!-- shoulders / arms -->
+            <path d="M120 250 Q90 260 78 320 Q72 360 90 400" fill="none" stroke="#2a3444" stroke-width="18" stroke-linecap="round"/>
+            <path d="M240 250 Q270 260 282 320 Q288 360 270 400" fill="none" stroke="#2a3444" stroke-width="18" stroke-linecap="round"/>
+            <path d="M90 400 Q80 420 96 434" fill="none" stroke="url(#neonGrad)" stroke-width="4" stroke-linecap="round" filter="url(#glowBlur)"/>
+            <path d="M270 400 Q280 420 264 434" fill="none" stroke="url(#neonGrad)" stroke-width="4" stroke-linecap="round" filter="url(#glowBlur)"/>
+
+            <!-- neck -->
+            <rect x="160" y="205" width="40" height="40" rx="10" fill="url(#skinGrad)" stroke="#232c3b" stroke-width="2"/>
+
+            <!-- head -->
+            <path d="M138 150 Q135 100 180 92 Q225 100 222 150 Q225 185 180 198 Q135 185 138 150Z" fill="url(#skinGrad)" stroke="#232c3b" stroke-width="2"/>
+            <!-- human eye -->
+            <ellipse cx="163" cy="148" rx="6" ry="4.5" fill="#e8f7ff"/>
+            <circle cx="163" cy="148" r="2.2" fill="#0c0f16"/>
+            <!-- cyber eye -->
+            <circle cx="200" cy="148" r="9" fill="#0c0f16" stroke="url(#neonGrad)" stroke-width="2" filter="url(#glowBlur)"/>
+            <circle cx="200" cy="148" r="3" class="pulse-core" fill="#00F5FF"/>
+            <!-- panel seam -->
+            <path d="M182 96 Q206 108 210 150 Q212 178 190 196" fill="none" stroke="#00F5FF" stroke-width="1.2" opacity=".55"/>
+            <path d="M196 118 L216 122 M198 138 L220 140 M196 160 L214 164" stroke="#5B5BFF" stroke-width="1.2" opacity=".7"/>
+
+            <!-- data tendrils -->
+            <path class="tendril" d="M222 130 Q260 110 300 118" fill="none" stroke="#00F5FF" stroke-width="1.4" opacity=".5"/>
+            <path class="tendril tendril--2" d="M225 165 Q270 175 305 160" fill="none" stroke="#5B5BFF" stroke-width="1.4" opacity=".5"/>
+
+            <!-- legs (suggested, faded) -->
+            <path d="M140 428 Q135 460 145 478" fill="none" stroke="#2a3444" stroke-width="16" stroke-linecap="round" opacity=".8"/>
+            <path d="M220 428 Q225 460 215 478" fill="none" stroke="#2a3444" stroke-width="16" stroke-linecap="round" opacity=".8"/>
+          </svg>
+
+          <!-- holographic floating cards -->
+          <div class="holo-card holo-card--1 float-el">
+            <span class="holo-label">NEURAL SYNC</span>
+            <span class="holo-value">98.4%</span>
+            <div class="holo-bar"><i style="width:98%"></i></div>
+          </div>
+          <div class="holo-card holo-card--2 float-el">
+            <span class="holo-label">REFLEX ARC</span>
+            <span class="holo-value">12ms</span>
+            <div class="holo-bar"><i style="width:84%"></i></div>
+          </div>
+          <div class="holo-card holo-card--3 float-el">
+            <span class="holo-label">COGNITION LOAD</span>
+            <span class="holo-value">STABLE</span>
+            <div class="holo-bar"><i style="width:61%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE STRIP ============ -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>NEURAL INTERFACE</span><span>·</span><span>SYNTHETIC COGNITION</span><span>·</span>
+      <span>BIO-DIGITAL FUSION</span><span>·</span><span>REFLEX AUGMENTATION</span><span>·</span>
+      <span>QUANTUM MEMORY</span><span>·</span><span>NEXUS PROTOCOL</span><span>·</span>
+      <span>NEURAL INTERFACE</span><span>·</span><span>SYNTHETIC COGNITION</span><span>·</span>
+      <span>BIO-DIGITAL FUSION</span><span>·</span><span>REFLEX AUGMENTATION</span><span>·</span>
+      <span>QUANTUM MEMORY</span><span>·</span><span>NEXUS PROTOCOL</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-eyebrow">// 02 · CORE SYSTEMS</span>
+        <h2 class="section-title">Six subsystems.<br>One augmented being.</h2>
+        <p class="section-desc">Every module is independently calibrated, then fused into a single coherent nervous system — synthetic and biological, indistinguishable at the edges.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 4a10 10 0 00-10 10c0 4 2 6 4 8v6h12v-6c2-2 4-4 4-8A10 10 0 0024 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 34h8M18 40h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="feature-index">01</span>
+          <h3>Neural Bridge</h3>
+          <p>A bidirectional interface translating electrochemical signal into structured data — and back — at synaptic speed.</p>
+          <span class="feature-glow"></span>
+        </article>
+
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="80">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 40c1-9 7-14 14-14s13 5 14 14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 24l4 4M44 24l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="feature-index">02</span>
+          <h3>Ocular Augmentation</h3>
+          <p>Multispectral vision, real-time object tagging and adaptive zoom, layered directly over natural sight.</p>
+          <span class="feature-glow"></span>
+        </article>
+
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="160">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 18h12v12H18z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 18h6M4 30h6M38 18h6M38 30h6M18 4v6M30 4v6M18 38v6M30 38v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="feature-index">03</span>
+          <h3>Quantum Memory Cache</h3>
+          <p>Externalized recall, encrypted and instant — retrieve any moment you've ever synchronized.</p>
+          <span class="feature-glow"></span>
+        </article>
+
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="240">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 30l10-16 8 10 6-8 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="30" r="2.4" fill="currentColor"/><circle cx="18" cy="14" r="2.4" fill="currentColor"/><circle cx="26" cy="24" r="2.4" fill="currentColor"/><circle cx="32" cy="16" r="2.4" fill="currentColor"/><circle cx="40" cy="30" r="2.4" fill="currentColor"/></svg>
+          </div>
+          <span class="feature-index">04</span>
+          <h3>Reflex Acceleration</h3>
+          <p>Motor-signal shortcuts trim reaction time to single-digit milliseconds without bypassing intent.</p>
+          <span class="feature-glow"></span>
+        </article>
+
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="320">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><path d="M24 6l16 8v12c0 10-7 16-16 18-9-2-16-8-16-18V14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 24l5 5 9-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="feature-index">05</span>
+          <h3>Adaptive Shielding</h3>
+          <p>A sub-dermal mesh that self-regulates temperature, pressure and impact — armor that breathes.</p>
+          <span class="feature-glow"></span>
+        </article>
+
+        <article class="feature-card" data-tilt data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 12v12l8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4v4M24 40v4M4 24h4M40 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="feature-index">06</span>
+          <h3>Cognitive Sync AI</h3>
+          <p>An ambient intelligence layer that learns your rhythms and pre-loads what you'll need next.</p>
+          <span class="feature-glow"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="section timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-eyebrow">// 03 · THE EVOLUTION PROTOCOL</span>
+        <h2 class="section-title">Five stages.<br>One continuum.</h2>
+        <p class="section-desc">Evolution didn't stop with biology. This is the documented path from unmodified human to distributed super-intelligence.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-track">
+          <div class="timeline-fill" id="timelineFill"></div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-node"><span></span></div>
+          <div class="timeline-card">
+            <span class="timeline-stage">STAGE 00</span>
+            <h3>Human</h3>
+            <p>Baseline biology. Unassisted cognition, natural reflex, organic memory. The starting constant.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="80">
+          <div class="timeline-node"><span></span></div>
+          <div class="timeline-card">
+            <span class="timeline-stage">STAGE 01</span>
+            <h3>Augmented Human</h3>
+            <p>Wearable and implantable layers extend perception. Reversible, external, still fully organic.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="160">
+          <div class="timeline-node"><span></span></div>
+          <div class="timeline-card">
+            <span class="timeline-stage">STAGE 02</span>
+            <h3>Neural Link</h3>
+            <p>Direct cortical interface. Thought becomes a transmissible signal. The bridge is built.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="240">
+          <div class="timeline-node"><span></span></div>
+          <div class="timeline-card">
+            <span class="timeline-stage">STAGE 03</span>
+            <h3>Cyborg</h3>
+            <p>Structural and cognitive fusion. Synthetic subsystems operate as native extensions of self.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="320">
+          <div class="timeline-node"><span></span></div>
+          <div class="timeline-card">
+            <span class="timeline-stage">STAGE 04</span>
+            <h3>Super Intelligence</h3>
+            <p>Distributed cognition across biological and synthetic substrates. The self, unbounded.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIRCULAR PROGRESS ============ -->
+  <section class="section progress-section" id="progress">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-eyebrow">// 04 · SYSTEM DIAGNOSTICS</span>
+        <h2 class="section-title">Live calibration<br>across every subsystem.</h2>
+        <p class="section-desc">Real-time integrity readings, streamed from the NEXUS core to your dashboard.</p>
+      </div>
+
+      <div class="progress-grid">
+        <div class="progress-item" data-aos="zoom-in" data-percent="92">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <circle class="progress-ring-track" cx="80" cy="80" r="70"/>
+            <circle class="progress-ring-bar" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-num">0</span><span class="progress-pct">%</span>
+          </div>
+          <span class="progress-label">Neural Sync</span>
+        </div>
+
+        <div class="progress-item" data-aos="zoom-in" data-aos-delay="80" data-percent="78">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <circle class="progress-ring-track" cx="80" cy="80" r="70"/>
+            <circle class="progress-ring-bar" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-num">0</span><span class="progress-pct">%</span>
+          </div>
+          <span class="progress-label">Optical Array</span>
+        </div>
+
+        <div class="progress-item" data-aos="zoom-in" data-aos-delay="160" data-percent="65">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <circle class="progress-ring-track" cx="80" cy="80" r="70"/>
+            <circle class="progress-ring-bar" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-num">0</span><span class="progress-pct">%</span>
+          </div>
+          <span class="progress-label">Memory Cache</span>
+        </div>
+
+        <div class="progress-item" data-aos="zoom-in" data-aos-delay="240" data-percent="88">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <circle class="progress-ring-track" cx="80" cy="80" r="70"/>
+            <circle class="progress-ring-bar" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-num">0</span><span class="progress-pct">%</span>
+          </div>
+          <span class="progress-label">Reflex Grid</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-eyebrow">// 05 · FIELD ARCHIVE</span>
+        <h2 class="section-title">Documented<br>integrations.</h2>
+        <p class="section-desc">A curated record of subsystems deployed across the NEXUS network.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-item--wide" data-aos="fade-up">
+          <div class="gallery-frame gallery-frame--a">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          </div>
+          <figcaption><span>ARCHIVE / 001</span>Cranial Interface Array</figcaption>
+        </figure>
+        <figure class="gallery-item" data-aos="fade-up" data-aos-delay="80">
+          <div class="gallery-frame gallery-frame--b">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          </div>
+          <figcaption><span>ARCHIVE / 002</span>Optical Recalibration</figcaption>
+        </figure>
+        <figure class="gallery-item" data-aos="fade-up" data-aos-delay="160">
+          <div class="gallery-frame gallery-frame--c">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          </div>
+          <figcaption><span>ARCHIVE / 003</span>Dermal Mesh Weave</figcaption>
+        </figure>
+        <figure class="gallery-item" data-aos="fade-up" data-aos-delay="240">
+          <div class="gallery-frame gallery-frame--d">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          </div>
+          <figcaption><span>ARCHIVE / 004</span>Limb Reconstruction</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--wide" data-aos="fade-up" data-aos-delay="320">
+          <div class="gallery-frame gallery-frame--e">
+            <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          </div>
+          <figcaption><span>ARCHIVE / 005</span>Distributed Cognition Test</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-eyebrow">// 06 · FIELD REPORTS</span>
+        <h2 class="section-title">Voices from<br>the integration.</h2>
+      </div>
+
+      <div class="testimonial-slider" data-aos="fade-up" data-aos-delay="80">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <p class="t-quote">"The neural bridge didn't feel like technology. Within a week it felt like a limb I'd always had."</p>
+            <div class="t-author"><span class="t-avatar">KV</span><div><strong>Kaelen Voss</strong><span>Early Adopter, Batch 03</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <p class="t-quote">"Reflex latency dropped so low I stopped noticing the delay between thought and action entirely."</p>
+            <div class="t-author"><span class="t-avatar">MR</span><div><strong>Mira Ashwood</strong><span>Field Operative</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <p class="t-quote">"Quantum memory cache changed how I work. I retrieve a decade of context in under a second."</p>
+            <div class="t-author"><span class="t-avatar">TD</span><div><strong>Theo Draven</strong><span>Systems Architect</span></div></div>
+          </div>
+          <div class="testimonial-card">
+            <p class="t-quote">"It's not about becoming less human. It's the most human I have ever felt — just less limited."</p>
+            <div class="t-author"><span class="t-avatar">SL</span><div><strong>Suri Lin</strong><span>Cognitive Researcher</span></div></div>
+          </div>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta-section" id="contact">
+    <div class="cta-glow"></div>
+    <div class="container cta-inner" data-aos="zoom-in">
+      <span class="section-eyebrow">// 07 · JOIN THE PROTOCOL</span>
+      <h2 class="cta-title">Your evolution<br>begins at the signal.</h2>
+      <p class="cta-desc">Limited onboarding slots open each cycle. Request access to the NEXUS neural integration program.</p>
+      <form class="cta-form" id="ctaForm">
+        <input type="email" required placeholder="Enter your neural ID / email" aria-label="Email address">
+        <button type="submit" class="btn btn-primary ripple">
+          Request Access
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <span class="cta-note" id="ctaNote">No spam. Only signal.</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark">N</span>
+        <span class="logo-text">NEXUS<span class="logo-dot">.</span></span>
+      </a>
+      <p>Engineering the interface between human cognition and synthetic intelligence.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="X / Twitter" class="social-link"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M21 3L3 21" stroke="none"/><path d="M4 4l7.5 9.5L4.2 21H6l6.2-7 5 7H20l-7.8-10L19.7 4H18l-5.7 6.6L7.8 4H4z"/></svg></a>
+        <a href="#" aria-label="Discord" class="social-link"><svg viewBox="0 0 24 24"><path d="M8 9c1.5-1 3-1.4 4-1.4s2.5.4 4 1.4M7 15c2.5 1.6 7.5 1.6 10 0M7.5 9C6 10 5 12.5 5 16c1.5 1.5 3 2 3 2l1-1.6M16.5 9c1.5 1 2.5 3.5 2.5 6.5-1.5 1.5-3 2-3 2l-1-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/></svg></a>
+        <a href="#" aria-label="GitHub" class="social-link"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.9-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="LinkedIn" class="social-link"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12" fill="currentColor"/><circle cx="5" cy="4.5" r="2.2" fill="currentColor"/><path d="M11 9h4v2c.7-1.3 2-2.3 4-2.3 3 0 4 2 4 5.3V21h-4v-6.3c0-1.5-.5-2.6-1.9-2.6-1.4 0-2.1 1-2.1 2.6V21h-4z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Protocol</h4>
+        <a href="#features">Technology</a>
+        <a href="#timeline">Evolution</a>
+        <a href="#progress">Systems</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About NEXUS</a>
+        <a href="#">Research</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Bio-Ethics Charter</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© 2026 NEXUS Systems. All rights reserved.</span>
+      <span class="footer-status"><i></i>ALL SYSTEMS OPERATIONAL</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DEMO MODAL ============ -->
+<div class="modal" id="demoModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <div class="modal-screen">
+      <div class="modal-scan"></div>
+      <svg viewBox="0 0 24 24" class="modal-play"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+      <span class="modal-caption">DEMO REEL // NEXUS PROTOCOL 09</span>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollTrigger/3.12.5/ScrollTrigger.min.js" onerror="window.__noScrollTrigger=true"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
